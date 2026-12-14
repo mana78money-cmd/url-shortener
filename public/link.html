@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Статистика ссылки — Shortener</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="container">
+    <p><a href="/links.html">← К списку ссылок</a></p>
+    <div id="msg" class="msg" hidden></div>
+    <div id="content" hidden>
+
+      <section class="card">
+        <div class="toolbar" style="margin-bottom:.5rem">
+          <h1 id="title"></h1>
+          <div>
+            <a class="btn small ghost" id="editBtn" href="#">Изменить</a>
+          </div>
+        </div>
+        <div class="short"><a id="shortUrl" href="#" target="_blank" rel="noopener"></a>
+          <button class="btn small ghost" id="copyBtn">Копировать</button></div>
+        <div class="orig" id="origUrl" style="white-space:normal;word-break:break-all"></div>
+        <div class="meta" id="meta"></div>
+      </section>
+
+      <section class="card">
+        <div class="stats-grid">
+          <div class="stat"><b id="total">0</b>всего переходов</div>
+          <div class="stat"><b id="last7">0</b>за 7 дней</div>
+          <div class="stat"><b id="today">0</b>сегодня</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Переходы за 30 дней</h2>
+        <div class="chart" id="chart"></div>
+        <div class="chart-axis"><span id="axisFrom"></span><span id="axisTo"></span></div>
+      </section>
+
+      <section class="cols-3">
+        <div class="card"><h2>Устройства</h2><div id="byDevice"></div></div>
+        <div class="card"><h2>Браузеры</h2><div id="byBrowser"></div></div>
+        <div class="card"><h2>Источники</h2><div id="byReferrer"></div></div>
+      </section>
+
+      <section class="card">
+        <h2>Последние переходы</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Время</th><th>Устройство</th><th>Браузер</th><th>Источник</th><th>IP</th></tr></thead>
+            <tbody id="recent"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/link.js"></script>
+</body>
+</html>

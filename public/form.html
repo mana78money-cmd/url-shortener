@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ссылка — Shortener</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="container" style="max-width:640px">
+    <p><a href="/links.html">← К списку ссылок</a></p>
+    <div class="card">
+      <h1 id="formTitle" style="margin-bottom:1rem">Новая ссылка</h1>
+      <div id="msg" class="msg" hidden></div>
+      <form id="linkForm" novalidate>
+        <div class="field">
+          <label for="originalUrl">Длинный адрес *</label>
+          <input id="originalUrl" name="originalUrl" type="url" placeholder="https://example.com/very/long/address">
+          <small class="err" data-for="originalUrl"></small>
+        </div>
+        <div class="field" id="aliasField">
+          <label for="alias">Свой короткий код (необязательно)</label>
+          <input id="alias" name="alias" type="text" placeholder="my-link" maxlength="30">
+          <small class="hint">3–30 символов: латиница, цифры, - и _. Если оставить пустым, код сгенерируется сам. Изменить код после создания нельзя.</small>
+          <small class="err" data-for="alias"></small>
+        </div>
+        <div class="field">
+          <label for="title">Название (необязательно)</label>
+          <input id="title" name="title" type="text" maxlength="100" placeholder="Например: Моё портфолио">
+          <small class="err" data-for="title"></small>
+        </div>
+        <div class="field">
+          <label for="expiresAt">Действует до (необязательно)</label>
+          <input id="expiresAt" name="expiresAt" type="datetime-local">
+          <small class="hint">Если оставить пустым, ссылка работает без ограничения по времени.</small>
+          <small class="err" data-for="expiresAt"></small>
+        </div>
+        <div class="field check" id="activeField" hidden>
+          <input id="isActive" name="isActive" type="checkbox" checked>
+          <label for="isActive" style="margin:0">Ссылка активна</label>
+        </div>
+        <button class="btn" type="submit" id="submitBtn">Создать</button>
+        <a class="btn ghost" href="/links.html">Отмена</a>
+      </form>
+    </div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/form.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои ссылки — Shortener</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <main class="container">
+
+    <section id="adminPanel" class="card" hidden>
+      <h2>Панель администратора</h2>
+      <div class="stats-grid" id="sysStats"></div>
+      <details>
+        <summary>Пользователи системы</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Имя</th><th>Email</th><th>Роль</th><th>Ссылок</th><th>Регистрация</th></tr></thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <div class="toolbar">
+      <h1 id="pageTitle">Мои ссылки</h1>
+      <a class="btn" href="/form.html">+ Новая ссылка</a>
+    </div>
+
+    <div class="filters">
+      <input class="search" id="search" type="text" placeholder="Поиск по названию, адресу или коду">
+      <label class="check" id="allWrap" hidden><input type="checkbox" id="allChk"> Ссылки всех пользователей</label>
+    </div>
+
+    <div id="msg" class="msg" hidden></div>
+    <div id="list"></div>
+    <div class="pager" id="pager" hidden>
+      <button class="btn small ghost" id="prev">← Назад</button>
+      <span id="pageInfo"></span>
+      <button class="btn small ghost" id="next">Вперёд →</button>
+    </div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/links.js"></script>
+</body>
+</html>

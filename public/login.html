@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Shortener</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="center-page">
+  <div class="card narrow">
+    <h1 class="center">🔗 Shortener</h1>
+    <p class="center" style="color:var(--muted);margin-top:.3rem">Короткие ссылки со статистикой переходов</p>
+
+    <div class="tabs">
+      <button class="tab active" id="tabLogin" type="button">Вход</button>
+      <button class="tab" id="tabRegister" type="button">Регистрация</button>
+    </div>
+    <div id="msg" class="msg" hidden></div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="l-email">Email</label>
+        <input id="l-email" name="email" type="email" autocomplete="email">
+        <small class="err" data-for="email"></small>
+      </div>
+      <div class="field">
+        <label for="l-password">Пароль</label>
+        <input id="l-password" name="password" type="password" autocomplete="current-password">
+        <small class="err" data-for="password"></small>
+      </div>
+      <button class="btn block" type="submit">Войти</button>
+    </form>
+
+    <form id="registerForm" novalidate hidden>
+      <div class="field">
+        <label for="r-name">Имя</label>
+        <input id="r-name" name="name" type="text" autocomplete="name">
+        <small class="err" data-for="name"></small>
+      </div>
+      <div class="field">
+        <label for="r-email">Email</label>
+        <input id="r-email" name="email" type="email" autocomplete="email">
+        <small class="err" data-for="email"></small>
+      </div>
+      <div class="field">
+        <label for="r-password">Пароль</label>
+        <input id="r-password" name="password" type="password" autocomplete="new-password">
+        <small class="hint">Не короче 6 символов</small>
+        <small class="err" data-for="password"></small>
+      </div>
+      <div class="field">
+        <label for="r-password2">Повторите пароль</label>
+        <input id="r-password2" name="password2" type="password" autocomplete="new-password">
+        <small class="err" data-for="password2"></small>
+      </div>
+      <button class="btn block" type="submit">Зарегистрироваться</button>
+    </form>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>
